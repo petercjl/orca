@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import path from 'node:path'
+import { isLumyneLocalCandidate } from '../lumyne-local-candidate'
 import type { AppIdentity } from '../../../shared/app-lifecycle/identity/app-identity'
 
 const BASE_APP_NAME = 'Orca'
@@ -55,16 +56,18 @@ export function getDevInstanceIdentity(
   env: NodeJS.ProcessEnv = process.env
 ): DevInstanceIdentity {
   if (!isDev) {
+    const lumyne = isLumyneLocalCandidate()
+    const name = lumyne ? 'Lumyne Orca' : BASE_APP_NAME
     return {
-      name: BASE_APP_NAME,
-      appName: BASE_APP_NAME,
+      name,
+      appName: name,
       isDev: false,
       devLabel: null,
       devBranch: null,
       devWorktreeName: null,
       devRepoRoot: null,
       dockBadgeLabel: null,
-      appUserModelId: BASE_APP_USER_MODEL_ID
+      appUserModelId: lumyne ? 'com.lumyne.orca' : BASE_APP_USER_MODEL_ID
     }
   }
 
@@ -74,13 +77,14 @@ export function getDevInstanceIdentity(
     cleanEnvValue(env.ORCA_DEV_WORKTREE_NAME) ??
     cleanEnvValue(path.basename(repoRoot ?? process.cwd()))
   const devLabel = cleanEnvValue(env.ORCA_DEV_INSTANCE_LABEL) ?? formatLabel(branch, worktreeName)
+  const baseName = env.LUMYNE_ORCA_DEV === '1' ? 'Lumyne Orca' : BASE_APP_NAME
   const dockTitle =
-    cleanEnvValue(env.ORCA_DEV_DOCK_TITLE) ?? `${BASE_APP_NAME}: ${branch ?? devLabel ?? 'dev'}`
+    cleanEnvValue(env.ORCA_DEV_DOCK_TITLE) ?? `${baseName}: ${branch ?? devLabel ?? 'dev'}`
 
   return {
     name: dockTitle,
     // Share one dev Keychain key; branch identity remains in the display name.
-    appName: `${BASE_APP_NAME} Dev`,
+    appName: `${baseName} Dev`,
     isDev: true,
     devLabel,
     devBranch: branch,

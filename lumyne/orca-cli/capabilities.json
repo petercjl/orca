@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "package": "@lumyne/orca-cli",
+  "skill": "lumyne-orca",
+  "platforms": {
+    "darwin-arm64": "candidate"
+  },
+  "commands": {
+    "version": "read",
+    "doctor": "read",
+    "app status": "read",
+    "app check": "network-read",
+    "app install": "local-write",
+    "app update": "local-write",
+    "skill source": "read",
+    "skill status": "read",
+    "skill install": "local-write",
+    "skill update": "local-write",
+    "orca": "delegated",
+    "lumyne": "namespace"
+  }
+}

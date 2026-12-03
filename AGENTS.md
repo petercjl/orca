@@ -1,3 +1,10 @@
+# Lumyne Orca Development Scope
+
+- The current Lumyne Orca milestone targets macOS only. Apple Silicon is the first build and verification target. Defer Windows-specific implementation, builds, tests, signing and publication until the user explicitly resumes Windows work. Preserve upstream cross-platform behavior when editing shared code.
+- Maintain two macOS modes. **Dev** uses Electron Vite hot reload and an isolated development profile. **Release** uses the packaged application and a separate profile for installer and upgrade verification.
+- Validate the macOS Dev launch, then the packaged macOS installation and upgrade before preparing a release. Publish only after user authorization.
+- Ship the original Orca CLI with its matching desktop build. Keep Lumyne commands and Agent installation tooling in `@lumyne/orca-cli`, with the desktop release metadata in `@lumyne/orca`.
+
 # Checks
 
 - **Gate**: `pnpm check:changed` runs format, lint, typecheck, the tests that import your changes, and the ratchets your paths select, and prints only failures. Run it once when you are done editing (and again after a rebase or fix), then push. A pass is cached, so don't rerun it "to be sure", and don't also run `pnpm tc`, `pnpm lint`, or the full suite. Never `--no-verify`.

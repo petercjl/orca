@@ -1,0 +1,27 @@
+{
+  "name": "@lumyne/orca-cli",
+  "version": "0.1.0-dev.0",
+  "private": true,
+  "description": "Install and manage Lumyne Orca from an Agent",
+  "license": "MIT",
+  "bin": {
+    "orca-cli": "./bin/orca-cli.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "skills",
+    "capabilities.json",
+    "README.md",
+    "INSTALL.md",
+    "UPDATE.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

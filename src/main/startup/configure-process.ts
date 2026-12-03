@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { isLumyneLocalCandidate } from './lumyne-local-candidate'
 import { installBestEffortSocketTypeOfService } from '../network/best-effort-socket-type-of-service'
 import { guardExternalOpensInE2E } from './testing/e2e-external-open-guard'
 import { quitProcess } from './quit/process-quit-request'
@@ -219,6 +220,10 @@ export function configureDevUserDataPath(isDev: boolean): void {
     return
   }
 
+  if (isLumyneLocalCandidate()) {
+    app.setPath('userData', join(app.getPath('appData'), 'Lumyne Orca'))
+    return
+  }
   if (!isDev) {
     return
   }
